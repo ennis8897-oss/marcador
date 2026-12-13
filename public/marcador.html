@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MARCADOR LIVE | OBS</title>
+<link rel="stylesheet" href="/style.css?v=4">
+</head>
+<body class="overlay-page">
+<main id="overlay" class="broadcast broadcast-scorebug">
+  <div class="scorebug-shell">
+    <div class="scorebug-topline"><span class="live-dot"></span><span>EN VIVO</span><span class="scorebug-league" id="o-period">PREVIA</span></div>
+    <section class="scorebug-main">
+      <div class="scorebug-team scorebug-home">
+        <span class="scorebug-badge" id="o-home-badge">L</span>
+        <span class="scorebug-team-name" id="o-home-name">LOCAL</span>
+      </div>
+      <strong class="scorebug-score" id="o-home-score">0</strong>
+      <span class="scorebug-divider">:</span>
+      <div class="scorebug-center-mark"><span>ML</span></div>
+      <strong class="scorebug-score" id="o-away-score">0</strong>
+      <div class="scorebug-team scorebug-away">
+        <span class="scorebug-team-name" id="o-away-name">VISITANTE</span>
+        <span class="scorebug-badge" id="o-away-badge">V</span>
+      </div>
+    </section>
+    <div class="scorebug-footer"><span id="o-home-cards"></span><span class="scorebug-clock" id="o-clock">00:00</span><span id="o-away-cards"></span></div>
+  </div>
+  <aside id="event-alert" class="event-alert" aria-live="polite">
+    <div id="event-icon" class="event-alert-icon">⚽</div>
+    <div class="event-alert-copy"><span id="event-kicker">ACTUALIZACIÓN</span><strong id="event-title">¡GOOOL!</strong><span id="event-player"></span></div>
+  </aside>
+</main>
+<script src="/marcador.js?v=4"></script>
+</body>
+</html>
