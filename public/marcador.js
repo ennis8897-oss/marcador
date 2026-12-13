@@ -1,0 +1,7 @@
+const $=id=>document.getElementById(id);let state=null;
+const esc=v=>String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+function fmt(n){return `${String(Math.floor(n/60)).padStart(2,"0")}:${String(n%60).padStart(2,"0")}`}
+function clock(){if(!state)return"00:00";let n=Number(state.elapsed_seconds||0);if(state.running&&state.started_at)n+=Math.max(0,Math.floor((Date.now()-new Date(state.started_at).getTime())/1000));return fmt(n)}
+function render(s){state=s;$("o-home-name").textContent=s.home_name;$("o-away-name").textContent=s.away_name;$("o-home-badge").textContent=s.home_badge;$("o-away-badge").textContent=s.away_badge;$("o-home-score").textContent=s.home_score;$("o-away-score").textContent=s.away_score;$("o-period").textContent=s.period;$("o-clock").textContent=clock();$("o-home-badge").style.background=s.home_color;$("o-away-badge").style.background=s.away_color;$("o-home-cards").textContent="🟨 "+s.home_yellow+"  🟥 "+s.home_red;$("o-away-cards").textContent="🟨 "+s.away_yellow+"  🟥 "+s.away_red;const e=(s.events||[])[0];$("o-event").textContent=e?`${e.type} · ${e.team==="home"?s.home_name:s.away_name}`:"";}
+async function refresh(){try{const r=await fetch("/.netlify/functions/api?action=state&ts="+Date.now(),{cache:"no-store"});if(r.ok)render(await r.json());}catch{}}
+refresh();setInterval(refresh,1200);setInterval(()=>{if(state)$("o-clock").textContent=clock()},250);
